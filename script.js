@@ -9,45 +9,49 @@ if (video && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 const tiles = [...document.querySelectorAll(".tile")];
 const filters = [...document.querySelectorAll("[data-filter]")];
 
-// Show only tiles in a category and keep the grid pattern intact.
-function layout(category) {
-  const shown = tiles.filter((t) => {
-    const ok = category === "all" || t.dataset.category.split(" ").includes(category);
-    t.hidden = !ok;
-    return ok;
+const LABELS = { physical: "Physical design", digital: "Digital design", research: "Research" };
+
+// Filter: show only tiles in the chosen category.
+function applyFilter(category) {
+  tiles.forEach((t) => {
+    t.hidden = !(category === "all" || t.dataset.category.split(" ").includes(category));
   });
-  shown.forEach((t, i) => (t.dataset.slot = i % 4));
-  // a lone last tile in the second column slot stretches across the row
-  const last = shown[shown.length - 1];
-  if (last && last.dataset.slot === "2") last.dataset.slot = "2w";
 }
 
 if (tiles.length) {
-  layout("all");
   filters.forEach((btn) =>
     btn.addEventListener("click", () => {
       const active = btn.getAttribute("aria-pressed") === "true";
       const next = active ? "all" : btn.dataset.filter;   // click again to clear
       filters.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === next)));
-      layout(next);
+      applyFilter(next);
     })
   );
 
-  // Project pop-up
+  // Pop-up: opens when anywhere on a project box is clicked.
   const modal = document.getElementById("project-modal");
-  const q = (id) => document.getElementById(id);
+  const $ = (id) => document.getElementById(id);
 
   tiles.forEach((tile) =>
     tile.addEventListener("click", () => {
       const img = tile.querySelector("img");
-      q("modal-img").src = img.src;
-      q("modal-img").alt = img.alt;
-      q("modal-img-link").href = img.src;
-      q("modal-title").textContent = tile.querySelector(".tile__title").textContent;
-      q("modal-tags").textContent = tile.querySelector(".tile__tags").textContent;
-      q("modal-desc").textContent = tile.querySelector(".tile__desc").textContent;
+      $("modal-img").src = img.src;
+      $("modal-img").alt = img.alt;
+      $("modal-img-link").href = img.src;
+      $("modal-title").textContent = tile.querySelector(".tile__title").textContent;
+      $("modal-desc").textContent = tile.querySelector(".tile__desc").textContent;
+
+      const tags = $("modal-tags");
+      tags.replaceChildren(
+        ...tile.dataset.category.split(" ").map((c) => {
+          const li = document.createElement("li");
+          li.textContent = LABELS[c] || c;
+          return li;
+        })
+      );
+
       modal.showModal();
-      modal.scrollTop = 0;
+      modal.querySelector(".modal__text").scrollTop = 0;
     })
   );
 

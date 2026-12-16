@@ -3,30 +3,61 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    /* set the chosen theme's colour before the page paints */
+    try { var t = +sessionStorage.getItem("ms_theme"); document.documentElement.dataset.theme = t >= 1 && t <= 9 ? t : 1; } catch (e) { document.documentElement.dataset.theme = 1; }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Konkhmer+Sleokchher&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <title>Mark Schaffler</title>
-  <meta name="description" content="Portfolio of Mark Schaffler.">
 </head>
-<body class="home">
-  <h1 class="visually-hidden">Mark Schaffler</h1>
+<body class="is-home" data-bg="home">
+  <div class="bg" aria-hidden="true">
+    <video muted loop playsinline preload="auto"></video>
+    <img alt="" hidden>
+  </div>
+  <main>
+    <h1 class="visually-hidden">Mark Schaffler</h1>
 
-  <main class="hero">
-    <video class="hero__video" autoplay muted loop playsinline preload="auto"
-           poster="assets/poster.jpg" aria-hidden="true">
-      <source src="assets/hero.mp4" type="video/mp4">
-      <source src="assets/hero.webm" type="video/webm">
-    </video>
+    <section class="picker" id="picker" aria-label="Choose a theme">
+      <div class="picker__stage">
+        <video class="picker__video" muted loop playsinline preload="auto" poster="assets/themes/grid.jpg">
+          <source src="assets/themes/grid.mp4" type="video/mp4">
+        </video>
+        <div class="picker__grid" role="group" aria-label="Themes">
+          <button type="button" data-theme="1" aria-label="Theme 1 of 9"></button>
+          <button type="button" data-theme="2" aria-label="Theme 2 of 9"></button>
+          <button type="button" data-theme="3" aria-label="Theme 3 of 9"></button>
+          <button type="button" data-theme="4" aria-label="Theme 4 of 9"></button>
+          <button type="button" data-theme="5" aria-label="Theme 5 of 9"></button>
+          <button type="button" data-theme="6" aria-label="Theme 6 of 9"></button>
+          <button type="button" data-theme="7" aria-label="Theme 7 of 9"></button>
+          <button type="button" data-theme="8" aria-label="Theme 8 of 9"></button>
+          <button type="button" data-theme="9" aria-label="Theme 9 of 9"></button>
+        </div>
+      </div>
+    </section>
+
+    <button type="button" class="theme-btn" id="theme-btn" aria-label="Change theme" hidden><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="6" width="38" height="26" rx="2"/><path d="M24 32v8M15 41h18"/><path d="M19 27l5-9 7 3-3 7z" fill="currentColor" stroke-width="2"/><path d="M30 13l7-4"/></svg></button>
+
+    <div class="intro" id="intro" role="dialog" aria-label="Welcome tips" hidden>
+      <button type="button" class="intro__catch" aria-label="Tap anywhere to continue"></button>
+      <div class="intro__tabs" data-step="0">
+        <div class="tab tab--sage"><div class="tab__text"><span class="tab__title">Navigate with bottom tabs</span><span class="tab__sub">Tap to continue</span></div></div>
+        <div class="tab tab--light"><div class="tab__text"><span class="tab__title">Please select a theme</span><span class="tab__sub">Tap to continue</span></div></div>
+        <div class="tab tab--yellow"><div class="tab__text"><span class="tab__title">Welcome</span><span class="tab__sub">Tap to continue</span></div></div>
+      </div>
+    </div>
   </main>
-
   <nav class="nav" aria-label="Main">
     <a href="index.html" aria-current="page">Home</a>
     <a href="about.html">About me</a>
     <a href="projects.html">Projects</a>
     <a href="contact.html">Contact</a>
   </nav>
-  <script src="script.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>

@@ -3,41 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    /* set the chosen theme's colour before the page paints */
+    try { var t = +sessionStorage.getItem("ms_theme"); document.documentElement.dataset.theme = t >= 1 && t <= 9 ? t : 1; } catch (e) { document.documentElement.dataset.theme = 1; }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Konkhmer+Sleokchher&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <title>About me – Mark Schaffler</title>
 </head>
-<body>
+<body class="is-about" data-bg="back">
+  <div class="bg" aria-hidden="true">
+    <video muted loop playsinline preload="auto"></video>
+    <img alt="" hidden>
+  </div>
   <main class="page">
+    <h1 class="visually-hidden">About me</h1>
+    <div class="banner" aria-hidden="true"><div class="banner__track"><span class="banner__item">About me</span><span class="banner__item">About me</span><span class="banner__item">About me</span><span class="banner__item">About me</span><span class="banner__item">About me</span><span class="banner__item">About me</span></div></div>
     <div class="stage">
-      <h1 class="display about__title"><span>About me</span><span aria-hidden="true">About me</span></h1>
-      <p class="display about__echo" aria-hidden="true">About me</p>
-
-      <ul class="roles" style="display:contents">
-        <li class="label" style="--x: 41vw; --y: 3.37vw">Photographer</li>
-        <li class="label" style="--x: 56.3vw; --y: 10.2vw">Interface designer</li>
-        <li class="label" style="--x: 41vw; --y: 15.3vw">Barista</li>
-        <li class="label" style="--x: 51.3vw; --y: 24.3vw">Creative technologist</li>
-        <li class="label" style="--x: 80.9vw; --y: 29.8vw">Engineer</li>
-        <li class="label" style="--x: 44.2vw; --y: 32vw">Researcher</li>
+      <figure class="panel about__photo"><img src="assets/headshot.jpg" alt="Headshot of Mark Schaffler" width="800" height="800"></figure>
+      <p class="panel about__caption">I love to make graphics, sew, work on computers, listen to music, and drink coffee.</p>
+      <p class="panel about__intro">I am a senior at Tufts University studying Human Factors Engineering. I follow human-centered design philosophies and love working with people.</p>
+      <ul class="panel about__roles" aria-label="Roles">
+        <li>Engineer</li>
+        <li>Researcher</li>
+        <li>Interface designer</li>
+        <li>Barista</li>
+        <li>Photographer</li>
       </ul>
-
-      <p class="about__intro">Hello! My name is Mark and I am a senior at Tufts University studying Human Factors Engineering. I follow human-centered design philosophies and love working with people.</p>
-
-      <div class="about__photo">
-        <img src="assets/headshot.jpg" alt="Headshot of Mark Schaffler" width="800" height="800">
-      </div>
     </div>
   </main>
-
   <nav class="nav" aria-label="Main">
     <a href="index.html">Home</a>
     <a href="about.html" aria-current="page">About me</a>
     <a href="projects.html">Projects</a>
     <a href="contact.html">Contact</a>
   </nav>
-  
+  <script src="js/theme.js"></script>
 </body>
 </html>

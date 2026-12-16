@@ -3,106 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    /* set the chosen theme's colour before the page paints */
+    try { var t = +sessionStorage.getItem("ms_theme"); document.documentElement.dataset.theme = t >= 1 && t <= 9 ? t : 1; } catch (e) { document.documentElement.dataset.theme = 1; }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Konkhmer+Sleokchher&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <title>Projects – Mark Schaffler</title>
 </head>
-<body>
+<body class="is-projects" data-bg="back">
+  <div class="bg" aria-hidden="true">
+    <video muted loop playsinline preload="auto"></video>
+    <img alt="" hidden>
+  </div>
   <main class="page">
-    <header class="projects__head">
-      <h1 class="display projects__title"><span>Projects</span><span aria-hidden="true">Projects</span><span aria-hidden="true">Projects</span></h1>
-      <div class="filters" role="group" aria-label="Filter projects">
-        <button type="button" class="filter" data-filter="physical" aria-pressed="false" style="--x: 1.65vw; --y: 2.3vw">Physical design</button>
-        <button type="button" class="filter" data-filter="digital" aria-pressed="false" style="--x: 28.1vw; --y: 8.1vw">Digital design</button>
-        <button type="button" class="filter" data-filter="research" aria-pressed="false" style="--x: 2vw; --y: 12vw">Research</button>
-      </div>
-    </header>
+    <h1 class="visually-hidden">Projects</h1>
+    <div class="banner" aria-hidden="true"><div class="banner__track"><span class="banner__item">Projects</span><span class="banner__item">Projects</span><span class="banner__item">Projects</span><span class="banner__item">Projects</span><span class="banner__item">Projects</span><span class="banner__item">Projects</span></div></div>
 
-    <!-- Each tile is one project. To add one, copy a tile and edit it:
-         data-category   physical, digital and/or research (space-separated)
-         --pos / --fit   how the picture sits in the square (cover or contain)
-         tile__blurb     the short text that fades in on hover
-         tile__desc      the full text shown in the pop-up -->
-    <div class="grid">
-      <button type="button" class="tile" data-category="physical research" style="--pos: 45% 50%; --fit: cover;">
-        <span class="tile__media">
-          <img src="assets/projects/drill.jpg" alt="Exploded CAD view of a hand drill and its parts" width="1280" height="686" loading="lazy" decoding="async">
-          <span class="tile__blurb" aria-hidden="true">Tore down an 8V hand drill and rebuilt every part in SOLIDWORKS, from research to a fully assembled digital model.</span>
-        </span>
-        <span class="tile__title">Drill Teardown Project (ME40)</span>
-        <span class="tile__desc" hidden>In a team of three, I was given an 8V battery-powered hand drill to tear down, analyze, and completely remake in SOLIDWORKS. As a team, we conducted background research, task analysis, user-centered design analysis, function structure diagramming, and complete decomposition with notation. From there, we thoroughly designed each part in CAD and assembled them to have a functional, “digital” drill!</span>
-      </button>
-      <button type="button" class="tile" data-category="digital" style="--pos: 60% 50%; --fit: cover;">
-        <span class="tile__media">
-          <img src="assets/projects/nature-rx.jpg" alt="Shoppers at a farm stand beside a sign reading “Fresh. Canned. Dried. Frozen. It’s HIP to be healthy!”" width="888" height="592" loading="lazy" decoding="async">
-          <span class="tile__blurb" aria-hidden="true">Designed a workflow solution with a nonprofit client; the project earned a seed grant from Tufts’ Tisch College.</span>
-        </span>
-        <span class="tile__title">HERO NatureRx Workflow Design Project</span>
-        <span class="tile__desc" hidden>Over the course of my Spring 2026 semester, I worked in a group of four students with a client to design a solution for the needs of their nonprofit organization. Our project was awarded a seed grant to continue development from the Tisch College Community Research Center at Tufts.</span>
-      </button>
-      <button type="button" class="tile" data-category="physical" style="--pos: 52% 55%; --fit: cover;">
-        <span class="tile__media">
-          <img src="assets/projects/lego-sorter.jpg" alt="A fabricated circular LEGO-sorting device with teal bins on a photo table" width="1280" height="853" loading="lazy" decoding="async">
-          <span class="tile__blurb" aria-hidden="true">Designed and fabricated a LEGO-sorting device with a special-needs client, from user needs to finished build.</span>
-        </span>
-        <span class="tile__title">LEGO Sorter Fabrication Project</span>
-        <span class="tile__desc" hidden>In a team of three, I worked with a special-needs client to ideate, design, and fabricate a LEGO-sorting device for my Engineering Design class. We took time to outline user needs, engineering requirements, and build something original from the ground up.</span>
-      </button>
-      <button type="button" class="tile" data-category="research" style="--pos: 50% 30%; --fit: cover;">
-        <span class="tile__media">
-          <img src="assets/projects/irli-poster.jpg" alt="Research poster titled “Understanding Students’ Learning Pathways in Machine Shops”" width="1280" height="960" loading="lazy" decoding="async">
-          <span class="tile__blurb" aria-hidden="true">Studied how university machine shops support student learning; accepted to the 2026 ASEE annual conference.</span>
-        </span>
-        <span class="tile__title">IRLI Engineering Education Research Paper</span>
-        <span class="tile__desc" hidden>I worked under the mentorship and guidance of a graduate student in education at Tufts University to conduct a study on the resources that university machine shops afford to students to learn and create. I took specific focus in engineering undergraduate education and communities of practice. Our paper was recently submitted and approved to the 2026 ASEE annual conference.</span>
-      </button>
-      <button type="button" class="tile" data-category="digital" style="--pos: 12% 50%; --fit: cover;">
-        <span class="tile__media">
-          <img src="assets/projects/airline-briefing.jpg" alt="Prototype welcome screen reading “Welcome Aboard, Laura” with seat and flight details" width="1600" height="900" loading="lazy" decoding="async">
-          <span class="tile__blurb" aria-hidden="true">A three-week Figma prototype of an interactive airline safety briefing.</span>
-        </span>
-        <span class="tile__title">Airline Safety Briefing Redesign</span>
-        <span class="tile__desc" hidden>For my Computer Interface Design class final project, I spent three weeks designing, testing, and building an interactive prototype of an interactive safety briefing concept for an airline to use. All work was done through Figma using its design tools and wireframing capabilities.</span>
-      </button>
-      <button type="button" class="tile" data-category="digital" style="--pos: 50% 20%; --fit: cover;">
-        <span class="tile__media">
-          <img src="assets/projects/sink-website.jpg" alt="The drinks menu page of the Sink coffee shop website, with a pixelated horse graphic" width="1600" height="931" loading="lazy" decoding="async">
-          <span class="tile__blurb" aria-hidden="true">Visual design for the new website of the student-run coffee shop I manage.</span>
-        </span>
-        <span class="tile__title">Sink Website</span>
-        <span class="tile__desc" hidden>I coordinated the visual design for a new website for the student-run coffee shop I manage. This new site connects users to our menu, important resources, and serves as the bridge between us and student organizations for potential collaborations.</span>
-      </button>
-      <button type="button" class="tile" data-category="research" style="--pos: 50% 50%; --fit: contain; --media-bg: #f9e2cf;">
-        <span class="tile__media">
-          <img src="assets/projects/em52-report.jpg" alt="Title slide reading “Making and Creativity: Paths to a Better You”" width="960" height="540" loading="lazy" decoding="async">
-          <span class="tile__blurb" aria-hidden="true">A technical report on making, creativity, and critical theory, written to professional industry standards.</span>
-        </span>
-        <span class="tile__title">EM52 Creativity and Making Technical Report</span>
-        <span class="tile__desc" hidden>I wrote an in-depth report for an engineering management and technical communication class as my final project. In it, I discuss the importance of making and creativity, review critical theory, and practice industry standards for professional formatting and communication.</span>
-      </button>
-    </div>
+    <aside class="filters" id="filters" aria-label="Project filters">
+      <span class="filters__banner" id="banner" aria-hidden="true"></span>
+      <ul class="filters__list" id="filter-list"></ul>
+      <div class="filters__sub" id="sub" aria-label="Projects in this filter"></div>
+    </aside>
+
+    <section class="pcontent" id="pcontent" aria-live="polite"></section>
   </main>
-
-  <dialog class="modal" id="project-modal" aria-labelledby="modal-title">
-    <button type="button" class="modal__close" data-close>Close</button>
-    <div class="modal__media">
-      <a id="modal-img-link" target="_blank" rel="noopener" title="Open full-size image"><img id="modal-img" alt=""></a>
-    </div>
-    <div class="modal__text">
-      <h2 id="modal-title"></h2>
-      <ul class="tags" id="modal-tags" aria-label="Project type"></ul>
-      <p id="modal-desc"></p>
-    </div>
-  </dialog>
-
   <nav class="nav" aria-label="Main">
     <a href="index.html">Home</a>
     <a href="about.html">About me</a>
     <a href="projects.html" aria-current="page">Projects</a>
     <a href="contact.html">Contact</a>
   </nav>
-  <script src="script.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/projects-data.js"></script>
+  <script src="js/projects.js"></script>
 </body>
 </html>

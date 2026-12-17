@@ -509,3 +509,5 @@ h1, h2, h3, p, figure { margin: 0; font-weight: 400; }
   .gallery { columns: 1; margin-top: 0.8rem; }
   .gallery .box { margin-bottom: 0.8rem; }
 }
+.box--video video { display: block; width: 100%; height: auto; background: #000; }
+.box--video.is-tall video { max-height: 70vh; margin: 0 auto; }

@@ -181,6 +181,15 @@
     return s;
   }
 
+  function videoBox(v) {
+    var s = el("div", "box box--pic box--video" + (v.tall ? " is-tall" : ""));
+    var m = el("video");
+    m.src = v.src; m.poster = v.poster || ""; m.controls = true; m.loop = true; m.muted = true;
+    m.preload = "auto"; m.autoplay = true; m.defaultMuted = true; m.setAttribute("playsinline", ""); m.setAttribute("aria-label", v.title || "");
+    s.appendChild(m);
+    return s;
+  }
+
   function renderGallery(p) {
     var art = el("article", "detail");
     var title = el("section", "box box--title");
@@ -226,6 +235,7 @@
     }
 
     (p.embeds || []).forEach(function (e) { left.appendChild(embedBox(e)); });
+    (p.videos || []).forEach(function (v) { right.appendChild(videoBox(v)); });
     if (p.links && p.links.length) right.appendChild(linkBox(p.links));
 
     // extra pictures alternate between the two columns, as in the layout

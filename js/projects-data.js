@@ -9,6 +9,7 @@
    date       : [big line, small line] shown in the "Date & duration" box
    links      : [{ label, url }] buttons shown in a "Links" box
    embeds     : [{ title, src, link, click }] iframes; click:true shows a button that loads the demo
+   videos     : [{ src, poster, title, tall }] clips shown in their own boxes
    (outline and skills may be left out - e.g. the latte art page is pictures only)
    ========================================================== */
 
@@ -70,7 +71,7 @@ window.MS_PROJECTS = [
     images: ["assets/projects/asee.jpg"],
     date: ["Published June 21, 2026", "Duration: May-August, 2025"],
     links: [{ label: "Read the paper", url: "https://peer.asee.org/transforming-academic-machine-shops-for-approachability-and-equity-identity-resources-for-learning-and-participation-in-traditionally-masculine-spaces" }],
-    outline: "In the summer of 2025, I received a grant to participate as a summer scholar for Tufts\u2019 Institute for Research on Learning and Instruction. Over my time with them, I worked with a PhD student, Yume Xu, to co-author a paper studying learning in Boston-area university machine shops. We held focus groups across different institutions to gather data among students and faculty which used to better understand how learning happens on the shop floor. Why are some engineering spaces predominantly white and male? Read my paper to find out more!",
+    outline: "In the summer of 2025, I received a grant to participate as a summer scholar for Tufts\u2019 Institute for Research on Learning and Instruction. Over my time with them, I worked with a PhD student, Yume Xu, to co-author a paper studying learning in Boston-area university machine shops. We held focus groups across different institutions to gather data among students and faculty which we used to better understand how learning happens on the shop floor. Why are some engineering spaces predominantly white and male? Read my paper to find out more!",
     skills: ["Research study design", "Engineering education and communities of practice", "Mentored research", "Academic writing"],
     outcome: "Our paper was published in the ASEE PEER 2026 Conference"
   },
@@ -109,13 +110,46 @@ window.MS_PROJECTS = [
     gallery: true
   },
   {
+    id: "graphic-work",
+    title: "Graphic Design for Work",
+    categories: ["creative"],
+    image: "assets/videos/we-are-online.jpg",
+    alt: "Animated graphic reading \u201cWe are online\u201d over a handwritten word search",
+    images: [],
+    videos: [
+      { src: "assets/videos/we-are-online.mp4", poster: "assets/videos/we-are-online.jpg", title: "\u201cWe are online\u201d" },
+      { src: "assets/videos/open-late.mp4", poster: "assets/videos/open-late.jpg", title: "\u201cOpen late\u201d", tall: true }
+    ],
+    outline: "I\u2019ve made some graphics for my student-run coffee shop! These draw on my skills in Touchdesigner design software and feature animation as a primary element.",
+    skills: ["Touchdesigner", "Animation", "Visual Design"],
+    outcome: ""
+  },
+  {
+    id: "graphic-fun",
+    title: "Graphic Design for Fun",
+    categories: ["creative", "latte"],
+    image: "assets/videos/horses.jpg",
+    alt: "A pixelated horse galloping over green fields and camouflage fabric",
+    images: [],
+    videos: [
+      { src: "assets/videos/horses.mp4", poster: "assets/videos/horses.jpg", title: "Horses" },
+      { src: "assets/videos/hair-touching.mp4", poster: "assets/videos/hair-touching.jpg", title: "Hair touching" },
+      { src: "assets/videos/steam-outline.mp4", poster: "assets/videos/steam-outline.jpg", title: "Steam outline" },
+      { src: "assets/videos/highway.mp4", poster: "assets/videos/highway.jpg", title: "Highway" }
+    ],
+    outline: "I\u2019ve been learning a visual design software called Touchdesigner. This lets me combine code blocks and visual effects to create graphics, effects, and interactive displays. Here are some projects I\u2019ve done!",
+    skills: ["Touchdesigner", "Visual effects", "Interactive displays"],
+    outcome: ""
+  },
+  {
     id: "em52-report",
-    title: "EM52 Creativity and Making Technical Report",
+    title: "Technical Report on Making",
     categories: ["research"],
     image: "assets/projects/em52-report.jpg",
     alt: "Title slide reading “Making and Creativity: Paths to a Better You”",
     images: [],
     outline: "I wrote an in-depth report for an engineering management and technical communication class as my final project. In it, I discuss the importance of making and creativity, review critical theory, and practice industry standards for professional formatting and communication.",
+    embeds: [{ title: "The report", src: "assets/em52-technical-report.pdf", link: "assets/em52-technical-report.pdf", tall: true }],
     skills: ["Technical writing", "Reviewing critical theory", "Professional formatting and communication"],
     outcome: ""
   }

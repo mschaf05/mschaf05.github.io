@@ -10,7 +10,7 @@
   var content = document.getElementById("pcontent");
   var mobile = window.matchMedia("(max-width: 760px)");
 
-  var state = { filter: "all", project: null };
+  var state = { filter: "all", project: null, expanded: false };   // expanded = the project list is pulled out
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -29,7 +29,7 @@
     var b = el("button", "filter-row", f.label);
     b.type = "button";
     b.setAttribute("data-filter", f.id);
-    b.addEventListener("click", function () { go(f.id, null); });
+    b.addEventListener("click", function () { onFilterClick(f.id); });
     li.appendChild(b);
     list.appendChild(li);
   });
@@ -40,13 +40,24 @@
     var f = validFilter(parts[0]) ? parts[0] : "all";
     var p = parts[1] ? findProject(parts[1]) : null;
     if (p && !inFilter(p, f)) p = null;
-    return { filter: f, project: p ? p.id : null };
+    return { filter: f, project: p ? p.id : null, expanded: !!p };
   }
-  function go(filter, project) {
+  function go(filter, project, expanded, scroll) {
     var hash = "#" + filter + (project ? "/" + project : "");
     if (location.hash !== hash) history.pushState(null, "", hash);
-    state = { filter: filter, project: project };
-    render(true);
+    state = { filter: filter, project: project, expanded: expanded };
+    render(scroll !== false);
+  }
+
+  /* Click once: highlight the filter and show its pictures.
+     Click the same filter again: pull the project list out (click a third time to tuck it away). */
+  function onFilterClick(id) {
+    if (id === "all") return go("all", null, false);
+    var hasItems = projectsFor(id).length > 0;
+    if (state.filter !== id) return go(id, null, mobile.matches && hasItems);   // phones show the list straight away
+    if (!hasItems) return;
+    if (!state.expanded) return go(id, state.project, true, false);
+    go(id, null, false);                                                       // collapse, back to the pictures
   }
   window.addEventListener("popstate", function () { state = readHash(); render(true); });
 
@@ -60,26 +71,41 @@
     });
 
     var panelW = list.offsetWidth;
-    // the grey-green bar slides to the chosen filter and reaches further when it has projects
+    var open = state.expanded && state.filter !== "all" && projectsFor(state.filter).length > 0;
+    // the grey-green bar slides to the chosen filter and reaches further once the list is pulled out
     banner.style.top = activeLi.offsetTop + "px";
     banner.style.height = activeLi.offsetHeight + "px";
-    banner.style.width = (state.filter === "all" ? panelW * 1.24 : panelW * 2.1) + "px";
+    banner.style.width = (open ? panelW * 2.1 : panelW * 1.24) + "px";
 
     // the projects inside the chosen filter
-    sub.classList.remove("is-open");
+    sub.classList.remove("is-open", "is-up");
     sub.replaceChildren();
-    if (state.filter === "all") return;
-    var items = projectsFor(state.filter);
-    if (!items.length) return;
+    sub.style.top = sub.style.bottom = "";
+    if (!open) return;
 
-    items.forEach(function (p) {
+    projectsFor(state.filter).forEach(function (p) {
       var b = el("button", "sub-item", p.title);
       b.type = "button";
       b.setAttribute("aria-current", p.id === state.project ? "true" : "false");
-      b.addEventListener("click", function () { go(state.filter, p.id); });
+      b.addEventListener("click", function () { go(state.filter, p.id, true); });
       sub.appendChild(b);
     });
-    if (!mobile.matches) sub.style.top = (activeLi.offsetTop + activeLi.offsetHeight) + "px";
+
+    if (!mobile.matches) {
+      var idx = FILTERS.map(function (f) { return f.id; }).indexOf(state.filter);
+      var below = FILTERS.map(function (f) { return f.id; }).indexOf("creative");
+      var rowTop = activeLi.offsetTop, rowBottom = rowTop + activeLi.offsetHeight;
+      var panelH = list.parentNode.clientHeight;
+      // filters under "Creative design" open upward (above the highlighted bar); any list that
+      // would run off the bottom of the menu does too
+      var up = idx > below || rowBottom + sub.offsetHeight > panelH;
+      if (up) {
+        sub.classList.add("is-up");
+        sub.style.bottom = (panelH - rowTop) + "px";
+      } else {
+        sub.style.top = rowBottom + "px";
+      }
+    }
     requestAnimationFrame(function () { sub.classList.add("is-open"); });
   }
 
@@ -103,7 +129,7 @@
       a.addEventListener("click", function (e) {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
         e.preventDefault();
-        go(cat, p.id);
+        go(cat, p.id, true);
       });
       wrap.appendChild(a);
     });
@@ -162,7 +188,7 @@
     updatePanel();
     var p = state.project ? findProject(state.project) : null;
     content.classList.toggle("is-detail", !!p);
-    content.classList.toggle("has-sub", !p && state.filter !== "all" && projectsFor(state.filter).length > 0);
+    content.classList.toggle("has-sub", !p && state.expanded && state.filter !== "all" && projectsFor(state.filter).length > 0);
     if (p) renderProject(p); else renderGrid();
     if (scroll) window.scrollTo(0, 0);
   }

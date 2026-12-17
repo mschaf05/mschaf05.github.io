@@ -57,15 +57,13 @@
     intro.hidden = false;
     tabs.dataset.step = "0";
     tabs.classList.add("is-off");
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () { tabs.classList.remove("is-off"); });   // slide in from the right
-    });
+    setTimeout(function () { tabs.classList.remove("is-off"); }, 500);          // slide in from the left after 0.5 s
     catcher.focus({ preventScroll: true });
 
     function onKey(e) { if (e.key === "Escape") finish(); }
 
     function finish() {
-      tabs.dataset.step = "3";                                                    // slide away to the right
+      tabs.dataset.step = "3";                                                    // slide away to the left
       try { localStorage.setItem(INTRO_KEY, "1"); } catch (e) {}
       document.removeEventListener("keydown", onKey);
       setTimeout(function () { intro.hidden = true; }, 800);

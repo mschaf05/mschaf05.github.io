@@ -149,7 +149,55 @@
     return s;
   }
 
+  function linkBox(links) {
+    var wrap = el("div", "linkbtns");
+    links.forEach(function (l) {
+      var a = el("a", "btn", l.label + " \u2197");
+      a.href = l.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+      wrap.appendChild(a);
+    });
+    return box("Links", wrap);
+  }
+  function embedBox(e) {
+    var holder = el("div", "embed" + (e.tall ? " embed--tall" : ""));
+    function load() {
+      var f = el("iframe");
+      f.src = e.src; f.title = e.title; f.loading = "lazy";
+      f.setAttribute("allowfullscreen", "");
+      holder.replaceChildren(f);
+    }
+    if (e.click) {
+      var b = el("button", "embed__go", "Click to launch the interactive demo");
+      b.type = "button";
+      b.addEventListener("click", load);
+      holder.appendChild(b);
+    } else load();
+    var s = box(e.title, holder);
+    if (e.link) {
+      var a = el("a", "btn btn--small", "Open in a new tab \u2197");
+      a.href = e.link; a.target = "_blank"; a.rel = "noopener noreferrer";
+      s.appendChild(a);
+    }
+    return s;
+  }
+
+  function renderGallery(p) {
+    var art = el("article", "detail");
+    var title = el("section", "box box--title");
+    title.appendChild(el("h2", null, p.title));
+    art.appendChild(title);
+    var g = el("div", "gallery");
+    [p.image].concat(p.images || []).forEach(function (src) {
+      var f = el("div", "box box--pic");
+      var img = el("img"); img.src = src; img.alt = p.title; img.loading = "lazy";
+      f.appendChild(img); g.appendChild(f);
+    });
+    art.appendChild(g);
+    content.replaceChildren(art);
+  }
+
   function renderProject(p) {
+    if (p.gallery) return renderGallery(p);
     var art = el("article", "detail");
     var hero = el("div", "detail__hero");
     var himg = el("img"); himg.src = p.image; himg.alt = p.alt || "";
@@ -164,12 +212,21 @@
     title.appendChild(el("h2", null, p.title));
     left.appendChild(title);
     left.appendChild(box("Project outline", el("p", null, p.outline)));
+    if (p.date) {
+      var d = el("div", "dateline");
+      d.appendChild(el("p", "dateline__big", p.date[0]));
+      d.appendChild(el("p", null, p.date[1]));
+      left.appendChild(box("Date & duration", d));
+    }
 
     if (p.skills && p.skills.length) {
       var ul = el("ul");
       p.skills.forEach(function (s) { ul.appendChild(el("li", null, s)); });
       right.appendChild(box("Skills learned", ul));
     }
+
+    (p.embeds || []).forEach(function (e) { left.appendChild(embedBox(e)); });
+    if (p.links && p.links.length) right.appendChild(linkBox(p.links));
 
     // extra pictures alternate between the two columns, as in the layout
     (p.images || []).forEach(function (src, i) {

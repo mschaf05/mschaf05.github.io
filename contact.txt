@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    /* set the chosen theme's colour before the page paints */
+    try { var t = +sessionStorage.getItem("ms_theme"); document.documentElement.dataset.theme = t >= 1 && t <= 9 ? t : 1; } catch (e) { document.documentElement.dataset.theme = 1; }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Konkhmer+Sleokchher&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <title>Contact – Mark Schaffler</title>
+</head>
+<body class="is-contact" data-bg="back">
+  <div class="bg" aria-hidden="true">
+    <video muted loop playsinline preload="auto"></video>
+    <img alt="" hidden>
+  </div>
+  <main class="page">
+    <h1 class="visually-hidden">Contact me</h1>
+    <div class="banner" aria-hidden="true"><div class="banner__track"><span class="banner__item">Contact me</span><span class="banner__item">Contact me</span><span class="banner__item">Contact me</span><span class="banner__item">Contact me</span><span class="banner__item">Contact me</span><span class="banner__item">Contact me</span></div></div>
+    <div class="stage">
+      <p class="panel contact__box">
+        <a href="mailto:mschaffler@outlook.com">mschaffler@outlook.com</a><br>
+        <a href="https://www.linkedin.com/in/mark-schaffler-372408319" target="_blank" rel="noopener">Linkedin</a><br>
+        <a href="assets/Mark-Schaffler-Resume-2026.pdf" target="_blank" rel="noopener">Resume</a>
+      </p>
+    </div>
+  </main>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="about.html">About me</a>
+    <a href="projects.html">Projects</a>
+    <a href="contact.html" aria-current="page">Contact</a>
+  </nav>
+  <script src="js/theme.js"></script>
+  <script src="js/banner.js"></script>
+</body>
+</html>
